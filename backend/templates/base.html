@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Coaching ERP</title>
+
+   <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<!-- 🔷 TOP NAVBAR -->
+<header class="navbar">
+    <div class="logo">🎓 Coaching ERP</div>
+
+    <nav>
+        <a href="/">Dashboard</a>
+        <a href="/students/">Students</a>
+        <a href="/fees/">Fees</a>
+        <a href="/expenses/">Expenses</a>
+        <a href="/leads/">Leads</a>
+    </nav>
+</header>
+
+<!-- 🔷 MAIN CONTENT -->
+<main class="main-container">
+    {% block content %}{% endblock %}
+</main>
+
+</body>
+</html>

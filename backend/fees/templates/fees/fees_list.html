@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="dashboard">
+
+    <h2>💰 Fees Analytics</h2>
+
+    <!-- ===== STATS ===== -->
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Collected</h3>
+            <p class="big">₹{{ total_collected }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Transactions</h3>
+            <p class="big">{{ total_transactions }}</p>
+        </div>
+
+    </div>
+
+    <!-- ===== PAYMENT METHODS ===== -->
+    <div class="card full">
+        <h3>📊 Payment Methods</h3>
+
+        <table class="table">
+            <tr>
+                <th>Method</th>
+                <th>Count</th>
+            </tr>
+
+            {% for p in payment_methods %}
+            <tr>
+                <td>{{ p.payment_method }}</td>
+                <td>{{ p.count }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="2">No data</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <!-- ===== RECENT PAYMENTS ===== -->
+    <div class="card full">
+        <h3>🧾 Recent Payments</h3>
+
+        <table class="table">
+            <tr>
+                <th>Student</th>
+                <th>Amount</th>
+                <th>Paid On</th>
+                <th>Method</th>
+            </tr>
+
+            {% for f in fees %}
+            <tr>
+                <td>{{ f.student.name }}</td>
+                <td>₹{{ f.amount }}</td>
+                <td>{{ f.paid_on }}</td>
+                <td>{{ f.payment_method }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4">No payments yet</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+</div>
+{% endblock %}

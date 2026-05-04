@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="main-container">
+
+    <h2 class="page-title">📊 Leads Dashboard</h2>
+
+    <!-- ================= KPI CARDS ================= -->
+    <div class="dashboard-grid">
+
+        <div class="card">
+            <div>Total Enquiries</div>
+            <div class="big-number">{{ total_leads }}</div>
+        </div>
+
+        <div class="card">
+            <div>Converted</div>
+            <div class="big-number">{{ converted }}</div>
+        </div>
+
+        <div class="card">
+            <div>Pending</div>
+            <div class="big-number">{{ pending }}</div>
+        </div>
+
+        <div class="card">
+            <div>Conversion Rate</div>
+            <div class="big-number">{{ conversion_rate }}%</div>
+        </div>
+
+    </div>
+
+    <!-- ================= PIE CHART ================= -->
+    <div class="chart-box">
+        <h3>📈 Lead Status Distribution</h3>
+        <canvas id="leadStatusChart"></canvas>
+    </div>
+
+    <!-- ================= RECENT LEADS TABLE ================= -->
+    <div class="list-box">
+        <h3>🕒 Recent Enquiries (Last 15)</h3>
+
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Phone</th>
+                    <th>Focus</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for lead in recent_leads %}
+                <tr>
+                    <td>{{ lead.name }}</td>
+                    <td>{{ lead.phone }}</td>
+                    <td>{{ lead.focus }}</td>
+
+                    <td>
+                        {% if lead.status == "converted" %}
+                            <span style="color:green;font-weight:600;">Converted</span>
+                        {% elif lead.status == "lost" %}
+                            <span style="color:red;font-weight:600;">Lost</span>
+                        {% else %}
+                            <span style="color:orange;font-weight:600;">New</span>
+                        {% endif %}
+                    </td>
+
+                    <td>{{ lead.enquiry_date|date:"d M Y" }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5">No recent enquiries</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<!-- ================= CHART JS ================= -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const ctx = document.getElementById("leadStatusChart");
+
+new Chart(ctx, {
+    type: "pie",
+    data: {
+        labels: {{ status_labels|safe }},
+        datasets: [{
+            data: {{ status_counts|safe }},
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false
+    }
+});
+</script>
+
+{% endblock %}

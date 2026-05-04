@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 style="margin-bottom:20px;">📊 Dashboard Overview</h2>
+
+<!-- 🔷 KPI CARDS -->
+<div class="cards-grid">
+    <div class="kpi-card">
+        <div class="kpi-title">Total Students</div>
+        <div class="kpi-value">{{ total_students }}</div>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-title">Fees Collected</div>
+        <div class="kpi-value">₹{{ total_fees }}</div>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-title">Total Expenses</div>
+        <div class="kpi-value">₹{{ total_expenses }}</div>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-title">Net Profit</div>
+        <div class="kpi-value">₹{{ net_profit }}</div>
+    </div>
+</div>
+
+<!-- 🔷 CHART -->
+<div class="chart-box">
+    <h3>Revenue vs Expenses</h3>
+    <canvas id="financeChart"></canvas>
+</div>
+
+<!-- 🔷 RECENT DATA -->
+<div class="list-box">
+    <h3>Recent Payments</h3>
+    <ul>
+        {% for fee in recent_fees %}
+            <li>{{ fee.student.name }} — ₹{{ fee.amount }}</li>
+        {% empty %}
+            <li>No payments yet</li>
+        {% endfor %}
+    </ul>
+</div>
+
+<div class="list-box">
+    <h3>Recent Expenses</h3>
+    <ul>
+        {% for expense in recent_expenses %}
+            <li>{{ expense.title }} — ₹{{ expense.amount }}</li>
+        {% empty %}
+            <li>No expenses yet</li>
+        {% endfor %}
+    </ul>
+</div>
+<div class="card">
+    <p>Total Enquiries</p>
+    <h2 class="big-number">{{ total_leads }}</h2>
+</div>
+
+<div class="card">
+    <p>Converted Leads</p>
+    <h2 class="big-number">{{ converted_leads }}</h2>
+</div>
+
+<div class="card">
+    <p>Conversion Rate</p>
+    <h2 class="big-number">{{ conversion_rate }}%</h2>
+</div>
+
+<div class="chart-box">
+    <h3>📊 Leads Status Distribution</h3>
+    <canvas id="leadsChart"></canvas>
+</div>
+
+<script>
+const leadsLabels = {{ leads_labels|safe }};
+const leadsCounts = {{ leads_counts|safe }};
+
+new Chart(document.getElementById('leadsChart'), {
+    type: 'pie',
+    data: {
+        labels: leadsLabels,
+        datasets: [{
+            data: leadsCounts
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false
+    }
+});
+</script>
+
+<!-- 🔥 CHART SCRIPT -->
+<script>
+const ctx = document.getElementById('financeChart');
+
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: ['Fees', 'Expenses'],
+        datasets: [{
+            label: 'Amount',
+            data: [{{ total_fees }}, {{ total_expenses }}],
+            borderWidth: 1
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: { display: false }
+        }
+    }
+});
+</script>
+
+{% endblock %}

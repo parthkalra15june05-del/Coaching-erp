@@ -1,0 +1,170 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="dashboard">
+
+    <h2>🎓 Students Analytics</h2>
+
+    <!-- ===== STATS CARDS ===== -->
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Students</h3>
+            <p class="big">{{ total_students }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Average Age</h3>
+            <p class="big">{{ avg_age }}</p>
+        </div>
+
+    </div>
+<h2>📈 Student Analytics</h2>
+
+<div class="charts-container">
+
+    <div class="chart-box">
+        <canvas id="focusChart"></canvas>
+    </div>
+
+    <div class="chart-box">
+        <canvas id="marksChart"></canvas>
+    </div>
+
+</div>
+    <!-- ===== COURSE DISTRIBUTION ===== -->
+    <div class="card full">
+        <h3>📊 Focus Distribution</h3>
+
+<table class="table">
+    <tr>
+        <th>Focus</th>
+        <th>Students</th>
+    </tr>
+
+    <tr>
+        <td>JEE</td>
+        <td>{{ jee_students }}</td>
+    </tr>
+
+    <tr>
+        <td>Boards</td>
+        <td>{{ board_students }}</td>
+    </tr>
+</table>
+    </div>
+
+    <!-- ===== RECENT STUDENTS ===== -->
+    <div class="card full">
+        <h3>🧾 Recent Students</h3>
+
+        <table class="table">
+            <tr>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Focus</th>
+                <th>Jee Score</th>
+                <th>Boards Score</th>
+                <th>Email</th>
+                <th>Phone</th>
+            </tr>
+<div class="cards">
+
+    <div class="card">
+        <h3>Total Students</h3>
+        <p>{{ total_students }}</p>
+    </div>
+
+    <div class="card">
+        <h3>JEE Students</h3>
+        <p>{{ jee_students }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Board Students</h3>
+        <p>{{ board_students }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Avg JEE Marks</h3>
+        <p>{{ avg_jee|floatformat:1 }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Avg Board Marks</h3>
+        <p>{{ avg_board|floatformat:1 }}</p>
+    </div>
+
+</div>
+            {% for s in students %}
+            <tr>
+                <td>{{ s.name }}</td>
+                <td>{{ s.age }}</td>
+                <td>{{ s.focus }}</td>
+                <td>{{ s.jee_marks|default:"-" }}</td>
+                <td>{{ s.board_marks|default:"-" }}</td>
+                <td>{{ s.email }}</td>
+                <td>{{ s.phone }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5">No students yet</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+</div>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // 🔵 Focus Pie Chart
+    const focusCtx = document.getElementById('focusChart');
+
+    if (focusCtx) {
+        new Chart(focusCtx, {
+            type: 'pie',
+            data: {
+                labels: ['JEE', 'Boards'],
+                datasets: [{
+                    data: [{{ jee_students }}, {{ board_students }}],
+                    backgroundColor: ['#4CAF50', '#2196F3']
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false
+            }
+        });
+    }
+
+    // 🟠 Marks Bar Chart
+    const marksCtx = document.getElementById('marksChart');
+
+    if (marksCtx) {
+        new Chart(marksCtx, {
+            type: 'bar',
+            data: {
+                labels: ['JEE Avg', 'Boards Avg'],
+                datasets: [{
+                    label: 'Average Marks',
+                    data: [{{ avg_jee }}, {{ avg_board }}],
+                    backgroundColor: ['#ff9800', '#9c27b0']
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100
+                    }
+                }
+            }
+        });
+    }
+
+});
+</script>
+{% endblock %}
